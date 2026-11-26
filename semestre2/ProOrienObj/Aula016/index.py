@@ -54,7 +54,18 @@ def Listar():
 
 def Menu():
     while True:
-        print('1 - Cadastrar novo item \n2 - Listar Itens \n3 - Emprestar Itens \n4 - Devolver Itens \n5 - Excluir Itens \nFIM - Sair')
+        for i in range(60):
+            print('-',end='')
+        print('\n********LabMarker*********')
+        for i in range(60):
+            print('-',end='')
+        print(
+            '\n1 - Cadastrar novo item'
+            '\n2 - Listar Itens'
+            '\n3 - Emprestar Itens'
+            '\n4 - Devolver Itens'
+            '\n5 - Excluir Itens'
+            '\nFIM - Sair')
         try:
             escolha = input('Escolha uma das opções validas: ')
             if escolha.upper() == "FIM":
