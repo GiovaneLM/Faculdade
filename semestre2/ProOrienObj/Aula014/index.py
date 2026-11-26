@@ -29,7 +29,6 @@ def insert_Produto(descricao, quantidade, valor):
 
     session.add(new_Produto)
     session.commit()
-
     print(f'Produto {descricao} adicionado com sucesso!')
 
 
