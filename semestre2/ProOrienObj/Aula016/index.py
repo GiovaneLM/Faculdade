@@ -51,6 +51,65 @@ def Listar():
     else:
         print('Nenhum Item encontrado.')
 
+def Emprestar(equipamentos):
+    equipamento = session.query(Inventario).filter_by(equipamentos = equipamentos).first()
+
+    if equipamento:
+        while True:
+            try:
+                emprestar = int(input('quantidade que deseja emprestar: '))
+                break
+            except:
+                print('digite algo valido.')
+        if emprestar >  0:
+            if emprestar <= equipamento.quantidades:
+                equipamento.quantidades = equipamento.quantidades - emprestar
+                print('Produto atualizado com sucesso.')
+            else:
+                print('Quantidade inválida. Valor anterior mantido.')
+        else:
+            print('valor 0 digitado devido isso nenhuma quantidade sera emprestada')
+        session.commit()
+    else:
+        print(f'equipamento {equipamentos} não encontrado.')
+
+def Devolver(equipamentos):
+    equipamento = session.query(Inventario).filter_by(equipamentos = equipamentos).first()
+
+    if equipamento:
+        while True:
+            try:
+                devolver = int(input('quantidade que deseja devolver: '))
+                break
+            except:
+                print('digite algo valido.')
+        if devolver >  0:
+            if devolver <= equipamento.quantidades:
+                equipamento.quantidades = equipamento.quantidades + emprestar
+                print('Produto atualizado com sucesso.')
+            else:
+                print('Quantidade inválida. Valor anterior mantido.')
+        else:
+            print('valor 0 digitado devido isso nenhuma quantidade sera devolvida')
+        session.commit()
+    else:
+        print(f'equipamento {equipamentos} não encontrado.')
+
+def Excluir(equipamentos):
+    equipamento = session.query(Inventario).filter_by(equipamentos = equipamentos).first()
+
+    if equipamento:
+        while True:
+            resposta = input(f'tem certeza que deseja excluir {equipamentos} Sim - S / Não - N: ').strip().title()
+            if resposta == "Sim" or resposta == "S":
+                session.delete(equipamento)
+                session.commit()
+                print(f'equipamento {equipamentos} deletado com sucesso.')
+            else:
+                print('se mudar de ideia volte aqui')
+    
+    else:
+        print(f'equipamento {equipamentos} não encontrado.')
 
 def Menu():
     while True:
@@ -85,10 +144,22 @@ def Menu():
                 except:
                     print('algo invalido fo digitado')
             Cadastrar(equipamentos,quantidades,valores)
-        if escolha == 2:
+        elif escolha == 2:
             Listar()
-        
-        
+        elif escolha == 3:
+            Listar()
+            equipamentos = input('Equipamento que deseja emprestar: ').strip().title()
+            Emprestar(equipamentos)
+        elif escolha == 4:
+            Listar()
+            equipamentos = input('Equipamento que deseja devolver: ').strip().title()
+            Devolver(equipamentos)
+        elif escolha == 5:
+            Listar()
+            equipamentos = input('Equipamento que deseja excluir: ').strip().title()
+            Excluir(equipamentos)
+        else:
+            print('escolha uma opção valida')
 
 if __name__ == "__main__":
     Base.metadata.create_all(engine)
